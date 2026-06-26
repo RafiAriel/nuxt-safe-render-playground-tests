@@ -1,0 +1,111 @@
+{
+  "ruleId": "browser-only-import-rule",
+  "description": "10 representative browser-only import scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "leaflet-default-import",
+      "title": "leaflet default import at module scope should warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/leaflet-default-import.vue",
+      "route": "/browser-only-import-rule/fail/leaflet-default-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'leaflet'"
+        }
+      ]
+    },
+    {
+      "id": "vue3-apexcharts-default-import",
+      "title": "vue3-apexcharts default import should warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/vue3-apexcharts-default-import.vue",
+      "route": "/browser-only-import-rule/fail/vue3-apexcharts-default-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'vue3-apexcharts'"
+        }
+      ]
+    },
+    {
+      "id": "lottie-side-effect-import",
+      "title": "lottie-web side-effect import should warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/lottie-side-effect-import.vue",
+      "route": "/browser-only-import-rule/fail/lottie-side-effect-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'lottie-web'"
+        }
+      ]
+    },
+    {
+      "id": "leaflet-subpath-import",
+      "title": "leaflet subpath import should warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/leaflet-subpath-import.vue",
+      "route": "/browser-only-import-rule/fail/leaflet-subpath-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'leaflet/dist/leaflet-src.esm'"
+        }
+      ]
+    },
+    {
+      "id": "clientonly-does-not-protect-import",
+      "title": "ClientOnly around render should not protect a top-level browser-only import",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/clientonly-does-not-protect-import.vue",
+      "route": "/browser-only-import-rule/fail/clientonly-does-not-protect-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'leaflet'"
+        }
+      ]
+    },
+    {
+      "id": "explicit-client-component-import",
+      "title": "Explicit .client.vue component import should warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/explicit-client-component-import.vue",
+      "route": "/browser-only-import-rule/fail/explicit-client-component-import",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_EXPLICIT_CLIENT_COMPONENT_IMPORT",
+          "rangeValue": "import MapWidget from '../../components/browser-only-import-rule/MapWidget.client.vue'"
+        }
+      ]
+    },
+    {
+      "id": "mapbox-import-meta-server-reachable",
+      "title": "import.meta.server branch still imports browser-only package at module scope",
+      "file": "nuxt-app/pages/browser-only-import-rule/fail/mapbox-import-meta-server-reachable.vue",
+      "route": "/browser-only-import-rule/fail/mapbox-import-meta-server-reachable",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_ONLY_IMPORT",
+          "rangeValue": "'mapbox-gl'"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-import-on-mounted-safe",
+      "title": "Dynamic import inside onMounted should not warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/safe/dynamic-import-on-mounted-safe.vue",
+      "route": "/browser-only-import-rule/safe/dynamic-import-on-mounted-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "dynamic-import-import-meta-client-safe",
+      "title": "Dynamic import guarded by import.meta.client should not warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/safe/dynamic-import-import-meta-client-safe.vue",
+      "route": "/browser-only-import-rule/safe/dynamic-import-import-meta-client-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "type-only-import-safe",
+      "title": "Type-only import from browser-only package should not warn",
+      "file": "nuxt-app/pages/browser-only-import-rule/safe/type-only-import-safe.vue",
+      "route": "/browser-only-import-rule/safe/type-only-import-safe",
+      "expectedFindings": []
+    }
+  ]
+}

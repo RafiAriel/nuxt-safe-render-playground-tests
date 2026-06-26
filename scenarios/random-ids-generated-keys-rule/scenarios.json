@@ -1,0 +1,111 @@
+{
+  "ruleId": "random-ids-generated-keys-rule",
+  "description": "10 representative random ID/generated key scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "direct-math-random-id",
+      "title": "Math.random used in rendered id should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/direct-math-random-id.vue",
+      "route": "/random-ids-generated-keys-rule/positive/direct-math-random-id",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "id"
+        }
+      ]
+    },
+    {
+      "id": "inline-math-random-id",
+      "title": "Inline Math.random id should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/inline-math-random-id.vue",
+      "route": "/random-ids-generated-keys-rule/positive/inline-math-random-id",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "`input-${Math.random()}`"
+        }
+      ]
+    },
+    {
+      "id": "date-now-key",
+      "title": "Date.now used as rendered key should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/date-now-key.vue",
+      "route": "/random-ids-generated-keys-rule/positive/date-now-key",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "Date.now()"
+        }
+      ]
+    },
+    {
+      "id": "random-aria-describedby",
+      "title": "Random aria relationship id should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/random-aria-describedby.vue",
+      "route": "/random-ids-generated-keys-rule/positive/random-aria-describedby",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "`desc-${Math.random()}`"
+        }
+      ]
+    },
+    {
+      "id": "crypto-random-uuid-id",
+      "title": "crypto.randomUUID used as rendered id should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/crypto-random-uuid-id.vue",
+      "route": "/random-ids-generated-keys-rule/positive/crypto-random-uuid-id",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "crypto.randomUUID()"
+        }
+      ]
+    },
+    {
+      "id": "computed-random-id",
+      "title": "Computed random id rendered in id should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/computed-random-id.vue",
+      "route": "/random-ids-generated-keys-rule/positive/computed-random-id",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "inputId"
+        }
+      ]
+    },
+    {
+      "id": "clientonly-fallback-random-id",
+      "title": "Generated id in ClientOnly fallback should warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/positive/clientonly-fallback-random-id.vue",
+      "route": "/random-ids-generated-keys-rule/positive/clientonly-fallback-random-id",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSTABLE_GENERATED_ID",
+          "rangeValue": "`fallback-${Math.random()}`"
+        }
+      ]
+    },
+    {
+      "id": "stable-literal-id-safe",
+      "title": "Stable literal id should not warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/negative/stable-literal-id-safe.vue",
+      "route": "/random-ids-generated-keys-rule/negative/stable-literal-id-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "stable-item-id-key-safe",
+      "title": "Stable item id used as key should not warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/negative/stable-item-id-key-safe.vue",
+      "route": "/random-ids-generated-keys-rule/negative/stable-item-id-key-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "on-mounted-generated-id-safe",
+      "title": "Generated id used only inside onMounted should not warn",
+      "file": "nuxt-app/pages/random-ids-generated-keys-rule/negative/on-mounted-generated-id-safe.vue",
+      "route": "/random-ids-generated-keys-rule/negative/on-mounted-generated-id-safe",
+      "expectedFindings": []
+    }
+  ]
+}

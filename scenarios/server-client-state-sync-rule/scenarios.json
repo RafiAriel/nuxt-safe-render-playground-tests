@@ -1,0 +1,111 @@
+{
+  "ruleId": "server-client-state-sync-rule",
+  "description": "10 representative server/client state sync scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "ref-import-meta-client-interpolation",
+      "title": "ref initialized from import.meta.client and rendered should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/ref-import-meta-client-interpolation.vue",
+      "route": "/server-client-state-sync-rule/positive/ref-import-meta-client-interpolation",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "mode"
+        }
+      ]
+    },
+    {
+      "id": "ref-process-client-interpolation",
+      "title": "ref initialized from process.client and rendered should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/ref-process-client-interpolation.vue",
+      "route": "/server-client-state-sync-rule/positive/ref-process-client-interpolation",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "mode"
+        }
+      ]
+    },
+    {
+      "id": "computed-import-meta-client-v-if",
+      "title": "computed import.meta.client branch used in v-if should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/computed-import-meta-client-v-if.vue",
+      "route": "/server-client-state-sync-rule/positive/computed-import-meta-client-v-if",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "isClient"
+        }
+      ]
+    },
+    {
+      "id": "computed-process-client-v-show",
+      "title": "computed process.client branch used in v-show should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/computed-process-client-v-show.vue",
+      "route": "/server-client-state-sync-rule/positive/computed-process-client-v-show",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "isClient"
+        }
+      ]
+    },
+    {
+      "id": "typeof-window-rendered-attribute",
+      "title": "typeof window branch rendered in attribute should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/typeof-window-rendered-attribute.vue",
+      "route": "/server-client-state-sync-rule/positive/typeof-window-rendered-attribute",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "label"
+        }
+      ]
+    },
+    {
+      "id": "template-import-meta-client-direct",
+      "title": "Script import.meta.client branch rendered in template should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/template-import-meta-client-direct.vue",
+      "route": "/server-client-state-sync-rule/positive/template-import-meta-client-direct",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "directMode"
+        }
+      ]
+    },
+    {
+      "id": "array-import-meta-client-vfor",
+      "title": "Client/server branch array rendered in v-for should warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/positive/array-import-meta-client-vfor.vue",
+      "route": "/server-client-state-sync-rule/positive/array-import-meta-client-vfor",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_UNSYNCED_SERVER_CLIENT_STATE",
+          "rangeValue": "items"
+        }
+      ]
+    },
+    {
+      "id": "on-mounted-state-safe",
+      "title": "State changed in onMounted should not warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/negative/on-mounted-state-safe.vue",
+      "route": "/server-client-state-sync-rule/negative/on-mounted-state-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "clientonly-default-slot-safe",
+      "title": "ClientOnly default slot may render client branch without warning",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/negative/clientonly-default-slot-safe.vue",
+      "route": "/server-client-state-sync-rule/negative/clientonly-default-slot-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "stable-ref-safe",
+      "title": "Stable ref rendered in template should not warn",
+      "file": "nuxt-app/pages/server-client-state-sync-rule/negative/stable-ref-safe.vue",
+      "route": "/server-client-state-sync-rule/negative/stable-ref-safe",
+      "expectedFindings": []
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "ruleId": "viewport-device-conditional-rendering-rule",
+  "description": "10 representative viewport/device scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "window-inner-width-v-if",
+      "title": "window.innerWidth controlling v-if should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/window-inner-width-v-if.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/window-inner-width-v-if",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "window.innerWidth > 768"
+        }
+      ]
+    },
+    {
+      "id": "screen-width-v-show",
+      "title": "screen.width controlling v-show should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/screen-width-v-show.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/screen-width-v-show",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "screen.width > 768"
+        }
+      ]
+    },
+    {
+      "id": "match-media-direct",
+      "title": "matchMedia controlling rendered branch should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/match-media-direct.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/match-media-direct",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "matchMedia('(min-width: 768px)').matches"
+        }
+      ]
+    },
+    {
+      "id": "navigator-user-agent-interpolation",
+      "title": "navigator.userAgent rendered in template should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/navigator-user-agent-interpolation.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/navigator-user-agent-interpolation",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "navigator.userAgent"
+        }
+      ]
+    },
+    {
+      "id": "script-viewport-value-used-in-template",
+      "title": "Script viewport value rendered in template should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/script-viewport-value-used-in-template.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/script-viewport-value-used-in-template",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "isDesktop"
+        }
+      ]
+    },
+    {
+      "id": "class-binding-window-width",
+      "title": "Viewport value used in class binding should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/class-binding-window-width.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/class-binding-window-width",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "window.innerWidth > 768 ? 'desktop' : 'mobile'"
+        }
+      ]
+    },
+    {
+      "id": "visual-viewport-scale",
+      "title": "visualViewport used in rendered expression should warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/fail/visual-viewport-scale.vue",
+      "route": "/viewport-device-conditional-rendering-rule/fail/visual-viewport-scale",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_VIEWPORT_DEVICE_RENDERING",
+          "rangeValue": "visualViewport.scale"
+        }
+      ]
+    },
+    {
+      "id": "on-mounted-viewport-safe",
+      "title": "Viewport read inside onMounted should not warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/safe/on-mounted-viewport-safe.vue",
+      "route": "/viewport-device-conditional-rendering-rule/safe/on-mounted-viewport-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "css-only-responsive-safe",
+      "title": "CSS-only responsive markup should not warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/safe/css-only-responsive-safe.vue",
+      "route": "/viewport-device-conditional-rendering-rule/safe/css-only-responsive-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "event-handler-viewport-safe",
+      "title": "Viewport read only inside event handler should not warn",
+      "file": "nuxt-app/pages/viewport-device-conditional-rendering-rule/safe/event-handler-viewport-safe.vue",
+      "route": "/viewport-device-conditional-rendering-rule/safe/event-handler-viewport-safe",
+      "expectedFindings": []
+    }
+  ]
+}

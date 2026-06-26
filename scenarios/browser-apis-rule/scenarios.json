@@ -1,0 +1,111 @@
+{
+  "ruleId": "browser-apis-rule",
+  "description": "10 representative browser API scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "file-constructor-top-level",
+      "title": "File constructor at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/file-constructor-top-level.vue",
+      "route": "/browser-apis-rule/fail/file-constructor-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "File"
+        }
+      ]
+    },
+    {
+      "id": "resize-observer-top-level",
+      "title": "ResizeObserver at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/resize-observer-top-level.vue",
+      "route": "/browser-apis-rule/fail/resize-observer-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "ResizeObserver"
+        }
+      ]
+    },
+    {
+      "id": "intersection-observer-top-level",
+      "title": "IntersectionObserver at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/intersection-observer-top-level.vue",
+      "route": "/browser-apis-rule/fail/intersection-observer-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "IntersectionObserver"
+        }
+      ]
+    },
+    {
+      "id": "websocket-top-level",
+      "title": "WebSocket at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/websocket-top-level.vue",
+      "route": "/browser-apis-rule/fail/websocket-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "WebSocket"
+        }
+      ]
+    },
+    {
+      "id": "audio-context-top-level",
+      "title": "AudioContext at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/audio-context-top-level.vue",
+      "route": "/browser-apis-rule/fail/audio-context-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "AudioContext"
+        }
+      ]
+    },
+    {
+      "id": "url-create-object-url-top-level",
+      "title": "URL.createObjectURL at top level should warn",
+      "file": "nuxt-app/pages/browser-apis-rule/fail/url-create-object-url-top-level.vue",
+      "route": "/browser-apis-rule/fail/url-create-object-url-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "URL.createObjectURL"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-browser-api-function",
+      "title": "Imported function that uses ResizeObserver should warn at call site",
+      "file": "nuxt-app/pages/browser-apis-rule/cross-file/cross-file-browser-api-function.vue",
+      "route": "/browser-apis-rule/cross-file/cross-file-browser-api-function",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_API",
+          "rangeValue": "createResizeObserver"
+        }
+      ]
+    },
+    {
+      "id": "on-mounted-browser-apis-safe",
+      "title": "Browser APIs inside onMounted should not warn",
+      "file": "nuxt-app/pages/browser-apis-rule/safe/on-mounted-browser-apis-safe.vue",
+      "route": "/browser-apis-rule/safe/on-mounted-browser-apis-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "import-meta-client-browser-apis-safe",
+      "title": "Browser APIs guarded by import.meta.client should not warn",
+      "file": "nuxt-app/pages/browser-apis-rule/safe/import-meta-client-browser-apis-safe.vue",
+      "route": "/browser-apis-rule/safe/import-meta-client-browser-apis-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "type-only-browser-api-safe",
+      "title": "Browser API type-only usage should not warn",
+      "file": "nuxt-app/pages/browser-apis-rule/safe/type-only-browser-api-safe.vue",
+      "route": "/browser-apis-rule/safe/type-only-browser-api-safe",
+      "expectedFindings": []
+    }
+  ]
+}

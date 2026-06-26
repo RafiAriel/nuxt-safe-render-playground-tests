@@ -1,0 +1,111 @@
+{
+  "ruleId": "locale-timezone-rule",
+  "description": "10 representative locale/timezone scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "date-to-locale-string-interpolation",
+      "title": "toLocaleString without stable timezone should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/date-to-locale-string-interpolation.vue",
+      "route": "/locale-timezone-rule/fail/date-to-locale-string-interpolation",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "new Date().toLocaleString()"
+        }
+      ]
+    },
+    {
+      "id": "date-to-locale-date-string",
+      "title": "toLocaleDateString without stable timezone should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/date-to-locale-date-string.vue",
+      "route": "/locale-timezone-rule/fail/date-to-locale-date-string",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "date.toLocaleDateString()"
+        }
+      ]
+    },
+    {
+      "id": "intl-datetimeformat-no-timezone",
+      "title": "Intl.DateTimeFormat without stable timezone should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/intl-datetimeformat-no-timezone.vue",
+      "route": "/locale-timezone-rule/fail/intl-datetimeformat-no-timezone",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "new Intl.DateTimeFormat().format(date)"
+        }
+      ]
+    },
+    {
+      "id": "number-to-locale-string",
+      "title": "Number.toLocaleString without stable locale should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/number-to-locale-string.vue",
+      "route": "/locale-timezone-rule/fail/number-to-locale-string",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "amount.toLocaleString()"
+        }
+      ]
+    },
+    {
+      "id": "intl-numberformat-no-locale",
+      "title": "Intl.NumberFormat without stable locale should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/intl-numberformat-no-locale.vue",
+      "route": "/locale-timezone-rule/fail/intl-numberformat-no-locale",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "new Intl.NumberFormat().format(amount)"
+        }
+      ]
+    },
+    {
+      "id": "locale-compare-rendered-order",
+      "title": "localeCompare used for rendered order should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/locale-compare-rendered-order.vue",
+      "route": "/locale-timezone-rule/fail/locale-compare-rendered-order",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "items.sort((a, b) => a.label.localeCompare(b.label))"
+        }
+      ]
+    },
+    {
+      "id": "date-local-getter-hour",
+      "title": "Local date getter rendered in template should warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/fail/date-local-getter-hour.vue",
+      "route": "/locale-timezone-rule/fail/date-local-getter-hour",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_LOCALE_TIMEZONE_FORMATTING",
+          "rangeValue": "new Date().getHours()"
+        }
+      ]
+    },
+    {
+      "id": "iso-string-safe",
+      "title": "toISOString is stable and should not warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/safe/iso-string-safe.vue",
+      "route": "/locale-timezone-rule/safe/iso-string-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "stable-locale-timezone-safe",
+      "title": "toLocaleString with stable locale and timezone should not warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/safe/stable-locale-timezone-safe.vue",
+      "route": "/locale-timezone-rule/safe/stable-locale-timezone-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "event-handler-locale-safe",
+      "title": "Locale formatting only inside event handler should not warn",
+      "file": "nuxt-app/pages/locale-timezone-rule/safe/event-handler-locale-safe.vue",
+      "route": "/locale-timezone-rule/safe/event-handler-locale-safe",
+      "expectedFindings": []
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "ruleId": "browser-globals-rule",
+  "description": "10 representative browser global scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "window-top-level",
+      "title": "window used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/window-top-level.vue",
+      "route": "/browser-globals-rule/fail/window-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "window"
+        }
+      ]
+    },
+    {
+      "id": "document-top-level",
+      "title": "document used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/document-top-level.vue",
+      "route": "/browser-globals-rule/fail/document-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "document"
+        }
+      ]
+    },
+    {
+      "id": "local-storage-top-level",
+      "title": "localStorage used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/local-storage-top-level.vue",
+      "route": "/browser-globals-rule/fail/local-storage-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "localStorage"
+        }
+      ]
+    },
+    {
+      "id": "viewport-and-media-globals",
+      "title": "viewport globals and matchMedia used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/viewport-and-media-globals.vue",
+      "route": "/browser-globals-rule/fail/viewport-and-media-globals",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "innerWidth"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "innerHeight"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "devicePixelRatio"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "scrollX"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "scrollY"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "matchMedia"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "window"
+        }
+      ]
+    },
+    {
+      "id": "device-browser-info-top-level",
+      "title": "navigator and clientInformation used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/device-browser-info-top-level.vue",
+      "route": "/browser-globals-rule/fail/device-browser-info-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "navigator"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "clientInformation"
+        }
+      ]
+    },
+    {
+      "id": "navigation-globals-top-level",
+      "title": "location and history used during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/fail/navigation-globals-top-level.vue",
+      "route": "/browser-globals-rule/fail/navigation-globals-top-level",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "location"
+        },
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "history"
+        }
+      ]
+    },
+    {
+      "id": "cross-file-named-import-unsafe",
+      "title": "imported named function uses window and is called during SSR-reachable setup code",
+      "file": "nuxt-app/pages/browser-globals-rule/cross-file/named-import-unsafe.vue",
+      "route": "/browser-globals-rule/cross-file/named-import-unsafe",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_BROWSER_GLOBAL",
+          "rangeValue": "readWidth"
+        }
+      ]
+    },
+    {
+      "id": "window-on-mounted-safe",
+      "title": "browser globals used only inside onMounted should not warn",
+      "file": "nuxt-app/pages/browser-globals-rule/safe/window-on-mounted-safe.vue",
+      "route": "/browser-globals-rule/safe/window-on-mounted-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "import-meta-client-safe",
+      "title": "browser globals guarded by import.meta.client should not warn",
+      "file": "nuxt-app/pages/browser-globals-rule/safe/import-meta-client-safe.vue",
+      "route": "/browser-globals-rule/safe/import-meta-client-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "typeof-window-guard-safe",
+      "title": "window inside typeof window guard should not warn",
+      "file": "nuxt-app/pages/browser-globals-rule/safe/typeof-window-guard-safe.vue",
+      "route": "/browser-globals-rule/safe/typeof-window-guard-safe",
+      "expectedFindings": [],
+      "notes": "Known current failure: the extension currently reports NUXT_SSR_BROWSER_GLOBAL for window inside a typeof window guard. The test intentionally keeps the desired no-warning expectation."
+    }
+  ]
+}

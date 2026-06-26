@@ -1,0 +1,111 @@
+{
+  "ruleId": "deterministic-sorting-object-iteration-rule",
+  "description": "10 representative deterministic sorting/object iteration scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "inline-random-sort-vfor",
+      "title": "Inline random sort in v-for should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/inline-random-sort-vfor.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/inline-random-sort-vfor",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "[...items].sort(() => Math.random() - 0.5)"
+        }
+      ]
+    },
+    {
+      "id": "script-random-sort-vfor",
+      "title": "Script random sorted list rendered in v-for should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/script-random-sort-vfor.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/script-random-sort-vfor",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "orderedItems"
+        }
+      ]
+    },
+    {
+      "id": "computed-random-sort-vfor",
+      "title": "Computed random sort rendered in v-for should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/computed-random-sort-vfor.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/computed-random-sort-vfor",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "orderedItems"
+        }
+      ]
+    },
+    {
+      "id": "date-now-sort-vfor",
+      "title": "Date.now sort rendered in v-for should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/date-now-sort-vfor.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/date-now-sort-vfor",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "orderedItems"
+        }
+      ]
+    },
+    {
+      "id": "object-keys-random-insertion",
+      "title": "Object.keys over random insertion object should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/object-keys-random-insertion.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/object-keys-random-insertion",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "keys"
+        }
+      ]
+    },
+    {
+      "id": "object-entries-random-insertion",
+      "title": "Object.entries over random insertion object should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/object-entries-random-insertion.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/object-entries-random-insertion",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "entries"
+        }
+      ]
+    },
+    {
+      "id": "template-inline-date-sort",
+      "title": "Inline Date-based sort in template should warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/positive/template-inline-date-sort.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/positive/template-inline-date-sort",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_ORDER",
+          "rangeValue": "[...items].sort(() => new Date().getMilliseconds() > 500 ? 1 : -1)"
+        }
+      ]
+    },
+    {
+      "id": "deterministic-sort-safe",
+      "title": "Deterministic sort should not warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/negative/deterministic-sort-safe.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/negative/deterministic-sort-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "static-object-keys-safe",
+      "title": "Static Object.keys should not warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/negative/static-object-keys-safe.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/negative/static-object-keys-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "event-handler-random-sort-safe",
+      "title": "Random sort only inside event handler should not warn",
+      "file": "nuxt-app/pages/deterministic-sorting-object-iteration-rule/negative/event-handler-random-sort-safe.vue",
+      "route": "/deterministic-sorting-object-iteration-rule/negative/event-handler-random-sort-safe",
+      "expectedFindings": []
+    }
+  ]
+}

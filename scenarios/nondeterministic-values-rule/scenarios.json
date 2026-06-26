@@ -1,0 +1,111 @@
+{
+  "ruleId": "nondeterministic-values-rule",
+  "description": "10 representative nondeterministic value scenarios: warning and no-warning cases.",
+  "scenarios": [
+    {
+      "id": "template-math-random-interpolation",
+      "title": "Math.random rendered in interpolation should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/template-math-random-interpolation.vue",
+      "route": "/nondeterministic-values-rule/fail/template-math-random-interpolation",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "Math.random()"
+        }
+      ]
+    },
+    {
+      "id": "template-date-now-attribute",
+      "title": "Date.now rendered in an attribute should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/template-date-now-attribute.vue",
+      "route": "/nondeterministic-values-rule/fail/template-date-now-attribute",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "Date.now()"
+        }
+      ]
+    },
+    {
+      "id": "template-random-v-if",
+      "title": "Math.random used in v-if should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/template-random-v-if.vue",
+      "route": "/nondeterministic-values-rule/fail/template-random-v-if",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "Math.random() > 0.5"
+        }
+      ]
+    },
+    {
+      "id": "script-random-used-in-template",
+      "title": "Script random value rendered in template should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/script-random-used-in-template.vue",
+      "route": "/nondeterministic-values-rule/fail/script-random-used-in-template",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "id"
+        }
+      ]
+    },
+    {
+      "id": "computed-random-used-in-template",
+      "title": "Computed random value rendered in template should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/computed-random-used-in-template.vue",
+      "route": "/nondeterministic-values-rule/fail/computed-random-used-in-template",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "displayId"
+        }
+      ]
+    },
+    {
+      "id": "date-constructor-v-show",
+      "title": "new Date rendered in v-show should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/date-constructor-v-show.vue",
+      "route": "/nondeterministic-values-rule/fail/date-constructor-v-show",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "new Date().getTime() % 2 === 0"
+        }
+      ]
+    },
+    {
+      "id": "clientonly-fallback-random",
+      "title": "Random value rendered in ClientOnly fallback should warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/fail/clientonly-fallback-random.vue",
+      "route": "/nondeterministic-values-rule/fail/clientonly-fallback-random",
+      "expectedFindings": [
+        {
+          "diagnosticCode": "NUXT_SSR_NONDETERMINISTIC_VALUE",
+          "rangeValue": "Math.random()"
+        }
+      ]
+    },
+    {
+      "id": "on-mounted-random-safe",
+      "title": "Math.random inside onMounted should not warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/safe/on-mounted-random-safe.vue",
+      "route": "/nondeterministic-values-rule/safe/on-mounted-random-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "event-handler-random-safe",
+      "title": "Math.random only inside event handler should not warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/safe/event-handler-random-safe.vue",
+      "route": "/nondeterministic-values-rule/safe/event-handler-random-safe",
+      "expectedFindings": []
+    },
+    {
+      "id": "fixed-date-string-safe",
+      "title": "Fixed Date value rendered in template should not warn",
+      "file": "nuxt-app/pages/nondeterministic-values-rule/safe/fixed-date-string-safe.vue",
+      "route": "/nondeterministic-values-rule/safe/fixed-date-string-safe",
+      "expectedFindings": []
+    }
+  ]
+}
