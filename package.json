@@ -4,7 +4,7 @@
   "private": true,
   "description": "Playwright-based Nuxt SSR playground tests for the nuxt-safe-render VS Code extension.",
   "license": "SEE LICENSE IN LICENSE",
-  "author": "Rafi Ariel [rafiariel000@gmail.com](mailto:rafiariel000@gmail.com)",
+  "author": "Rafi Ariel <rafiariel000@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/RafiAriel/nuxt-safe-render-playground-tests.git"
